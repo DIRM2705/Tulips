@@ -1,0 +1,335 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #9fecff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    font-family: 'Segoe UI', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+    padding: 1rem;
+    overflow-x: hidden;
+}
+
+/* Big title */
+.love-title {
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 900;
+    color: #5e003a;
+    text-shadow: 3px 3px 0 #ffb3d9, 6px 6px 0 rgba(156, 0, 92, 0.2);
+    letter-spacing: 0.05em;
+    margin-top: 1rem;
+    margin-bottom: 0;
+    animation: titleGlow 3s infinite alternate;
+    transform: rotate(-2deg);
+    text-align: center;
+    z-index: 10;
+}
+
+@keyframes titleGlow {
+    from { text-shadow: 3px 3px 0 #ffb3d9, 6px 6px 0 rgba(156, 0, 92, 0.2); }
+    to { text-shadow: 5px 5px 0 #ffb3d9, 10px 10px 0 rgba(156, 0, 92, 0.3); }
+}
+
+/* Bouquet container */
+.bouquet {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-top: 2rem;
+}
+
+/* Each tulip wrapper */
+.tulip {
+    position: absolute;
+    bottom: 120px;
+    transform-origin: bottom center;
+    transition: transform 0.3s ease;
+}
+
+/* Stem and leaves container */
+.stem-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.stem {
+    width: 10px;
+    background: linear-gradient(to right, #1b5e3a, #2d8a5e 40%, #3baa72 80%, #2d8a5e);
+    border-radius: 10px 10px 0 0;
+    height: 0; 
+    transform-origin: bottom center;
+    animation: growStem 1.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    box-shadow: inset -2px 0 4px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 2;
+}
+
+/* Fixed Leaves: Curved and attached directly to the stem */
+.leaf {
+    position: absolute;
+    width: 35px;
+    height: 90px;
+    background: linear-gradient(to bottom, #3baa72, #1b5e3a);
+    bottom: 15px; 
+    left: -25px; 
+    border-radius: 0 100% 100% 0; 
+    opacity: 0;
+    animation: leafAppear 1s 0.5s forwards;
+    box-shadow: -2px 4px 6px rgba(0,0,0,0.15);
+    z-index: 1;
+    transform-origin: bottom left;
+}
+
+.leaf.right {
+    left: auto;
+    right: -25px; 
+    border-radius: 100% 0 0 100%; 
+    transform-origin: bottom right;
+    animation-delay: 0.6s;
+}
+
+/* Flower head */
+.flower {
+    width: 70px;
+    height: 70px;
+    position: absolute;
+    top: -70px;
+    opacity: 0;
+    transform: scale(0.2) translateY(20px);
+    animation: bloom 1s 1s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+    z-index: 3;
+}
+
+/* Creating the tulip shape */
+.flower-inner {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 30%, #c40074, #9c005c 60%, #5e003a);
+    clip-path: polygon(50% 0%, 70% 15%, 100% 25%, 90% 60%, 70% 90%, 50% 100%, 30% 90%, 10% 60%, 0% 25%, 30% 15%);
+    position: relative;
+    filter: drop-shadow(3px 5px 4px rgba(0,0,0,0.3));
+    overflow: hidden;
+}
+
+/* Petal details */
+.flower-inner::before,
+.flower-inner::after {
+    content: '';
+    position: absolute;
+    background: #b10068;
+    width: 26px;
+    height: 50px;
+    border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+    top: 12px;
+    left: 12px;
+    transform: rotate(-15deg);
+    box-shadow: inset -3px -3px 6px rgba(0,0,0,0.2);
+}
+
+.flower-inner::after {
+    left: auto;
+    right: 12px;
+    transform: rotate(15deg);
+    background: #8b004f;
+    box-shadow: inset 3px -3px 6px rgba(0,0,0,0.2);
+}
+
+@keyframes growStem {
+    0% { height: 0; }
+    100% { height: var(--stem-height, 150px); }
+}
+
+@keyframes bloom {
+    0% { opacity: 0; transform: scale(0.2) translateY(20px); }
+    60% { opacity: 1; transform: scale(1.1) translateY(-5px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes leafAppear {
+    0% { opacity: 0; transform: scale(0.3); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* The Envelope Button */
+.letter-btn {
+    background: transparent;
+    border: none;
+    width: 110px;
+    height: 88px;
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    margin-left: -55px;
+    z-index: 20;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    animation: gentleSway 3s infinite alternate ease-in-out;
+    transition: transform 0.2s ease;
+    filter: drop-shadow(0 8px 10px rgba(0,0,0,0.15));
+}
+
+.letter-btn:hover {
+    transform: scale(1.1);
+}
+
+/* The cord connecting the envelope to the flower */
+.letter-btn::before {
+    content: '';
+    position: absolute;
+    top: -60px; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 95px; /* Increased height so it securely overlaps the envelope */
+    background: #fdf4c7; /* Cream yellow color */
+    box-shadow: inset 1px 0 2px rgba(0,0,0,0.1), 1px 0 2px rgba(0,0,0,0.2);
+    z-index: -1; /* Places it behind the white envelope fill */
+}
+
+@keyframes gentleSway {
+    0% { transform: rotate(2deg) translateY(0); }
+    100% { transform: rotate(-4deg) translateY(-5px); }
+}
+
+/* Modal overlay */
+.card-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 1000;
+}
+
+.card-overlay.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Notebook card */
+.notebook-card {
+    background: #fcf9f2;
+    width: 90%;
+    max-width: 400px;
+    padding: 2rem 1.8rem 2rem 3rem;
+    border-radius: 4px 16px 16px 4px;
+    box-shadow: 12px 12px 20px rgba(0, 0, 0, 0.3), -2px 0 0 #d9c8a9, 2px 0 0 #d9c8a9;
+    border-left: 8px solid #d9b382;
+    position: relative;
+    font-family: 'Segoe Script', 'Comic Sans MS', 'Bradley Hand', cursive;
+    color: #2c1e0e;
+    transform: rotate(-1deg);
+    background-image: repeating-linear-gradient(transparent, transparent 31px, #e4d5c0 31px, #e4d5c0 32px);
+    line-height: 32px;
+    transition: transform 0.2s;
+}
+
+.notebook-card::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 20px;
+    width: 16px;
+    height: 16px;
+    background: #d9b382;
+    border-radius: 50%;
+    box-shadow: 0 45px 0 #d9b382, 0 90px 0 #d9b382, 0 135px 0 #d9b382;
+}
+
+.notebook-card h2 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    color: #9c005c;
+    font-weight: 600;
+    border-bottom: 2px dotted #b38f6b;
+    display: inline-block;
+    transform: rotate(-2deg);
+}
+
+.notebook-card p {
+    font-size: 1.3rem;
+    margin: 1.2rem 0;
+    word-break: break-word;
+    font-style: italic;
+}
+
+.notebook-card .signature {
+    text-align: right;
+    margin-top: 2rem;
+    font-size: 1.2rem;
+    color: #5e003a;
+    border-top: 1px dashed #b38f6b;
+    padding-top: 1rem;
+}
+
+.close-card {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #9c005c;
+    font-weight: bold;
+    transition: 0.1s;
+    line-height: 1;
+    padding: 0 6px;
+}
+
+.close-card:hover {
+    transform: scale(1.2);
+    color: #b10068;
+}
+
+.hint {
+    color: #4e3b2b;
+    margin-top: -90px;
+    font-size: 1.2rem;
+    letter-spacing: 0.05em;
+    text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+    font-style: italic;
+    text-align: center;
+    z-index: 10;
+    position: relative;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .bouquet { height: 400px; transform: scale(0.8); margin-top: 0; }
+    .hint { margin-top: -60px; }
+}
+
+@media (max-width: 500px) {
+    .bouquet { height: 350px; transform: scale(0.6); margin-top: 0; }
+    .letter-btn { width: 80px; height: 64px; margin-left: -40px; top: 45px; }
+    .letter-btn::before { height: 65px; top: -45px; width: 2px; }
+    .letter-btn svg { width: 70px; height: 56px; }
+    .hint { margin-top: -40px; font-size: 1rem; }
+}
